@@ -7,7 +7,7 @@
 
 | 路径 | 说明 |
 | --- | --- |
-| [`override/clash-party.js`](./override/clash-party.js) | Clash Party 通用 JS 覆写脚本（日常服务 + Windows 游戏分流、图标、DNS 与嗅探配置） |
+| [`override/clash-party.js`](./override/clash-party.js) | Clash Party 通用 JS 覆写脚本（日常服务 + Windows 游戏分流、图标与地区测速分组） |
 | [`rules/`](./rules/README.md) | 自动转换生成的 Mihomo 原生规则集（按 `domain/`、`classical/`、`ip/` 分类） |
 | [`tools/sync_surge_rules.py`](./tools/sync_surge_rules.py) | Surge → Mihomo 规则转换同步脚本（零第三方依赖） |
 | [`.github/workflows/sync-surge-rules.yml`](./.github/workflows/sync-surge-rules.yml) | 每日自动同步 + 手动触发 GitHub Actions 工作流 |
@@ -23,7 +23,7 @@
    ```
 3. 在 **订阅管理** 中编辑你的机场订阅，将刚导入的覆写脚本勾选绑定到该订阅（或在全局覆写中启用），保存并重载内核即可。
 
-> 脚本会自动读取订阅中的全部节点，不依赖特定机场的策略组名称；也不会覆盖你在 Clash Party 界面中设置的 TUN 模式、监听端口与外部控制器选项。
+> 脚本仅接管 `proxy-groups`、`rule-providers` 与 `rules`（并在缺失时补齐 ASN 数据库地址），**不覆写**你在 Clash Party 界面或订阅中的 DNS、嗅探、TUN 模式、端口及 `unified-delay` 等底层网络设置，完整保留原生连接与测速表现。
 
 ---
 
@@ -36,7 +36,7 @@
 - **日常服务**：`AI`、`Abroad`、`Google`、`Telegram`、`Meta`、`Apple`（默认直连）、`Microsoft`（默认直连）
 - **流媒体影音**：`YouTube`、`Netflix`、`Bilibili`（默认直连）
 - **Windows 游戏与日区内容**：`Steam`（默认直连）、`Epic`（默认直连）、`Game`（覆盖 `Hoyoverse` / `DMM` / `Niconico` / `ForumGame`）
-- **节点管理**：`⚡ 自动测速`、`全部节点`（自动过滤剩余流量/到期提示行），以及按订阅实际节点动态生成的地区测速分组（港/日/新/美/台/韩/英，不会产生空分组）
+- **节点管理与地区测速**：`⚡ 自动测速`、`全部节点`（自动过滤剩余流量/到期提示行），以及放置在面板末尾的各国家/地区测速分组（港/日/新/美/台/韩/英，按订阅实际节点动态生成，方便直观对比不同地区延迟）
 
 ### 2. 分流顺序
 1. 广告拦截（`REJECT`）与局域网/Windows 联网检测直连
@@ -45,11 +45,10 @@
 4. 服务裸 IP / ASN 兜底（`rules/ip/`，共 9 份，均带 `no-resolve`）
 5. `GEOIP,PRIVATE,DIRECT` → `GEOIP,CN,DIRECT` → `MATCH,Proxy`
 
-### 3. 基础内核优化
-- 启用 `sniffer`（HTTP / TLS / QUIC 域名嗅探）以配合 Windows TUN 模式。
-- 启用 `unified-delay`、`tcp-concurrent` 与 `find-process-mode: strict`。
-- DNS 默认使用国内双 DoH（阿里 DNS + DNSPod）与 Fake-IP，内置常见局域网、Windows 联网检测、Steam 下载及 STUN / 游戏联机 `fake-ip-filter`。
-- 配置 `geox-url`（含 `GeoLite2-ASN.mmdb`），确保 `rules/ip/` 中的 `IP-ASN` 规则开箱即用。
+### 3. 轻量覆写原则
+- 仅覆写策略组、规则集与分流规则，不改动 DNS / DoH、Sniffer、TUN 与内核测速参数，避免与 Clash Party 界面设置冲突或影响测速延迟。
+- 测速默认采用 `http://www.gstatic.com/generate_204`（纯 HTTP，避免测速时额外的 TLS 握手耗时）。
+- 仅在订阅未配置 `geox-url.asn` 时补齐 `GeoLite2-ASN.mmdb`，确保 `rules/ip/` 中的 `IP-ASN` 规则正常生效。
 
 ---
 

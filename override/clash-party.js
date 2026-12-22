@@ -11,11 +11,11 @@ const MIHOMO_RULE_BASE =
   "https://raw.githubusercontent.com/AMEKIN/Mihomo/refs/heads/main/rules";
 const SURGE_ICON_BASE =
   "https://raw.githubusercontent.com/AMEKIN/Surge/refs/heads/main/icons";
-const TEST_URL = "https://www.gstatic.com/generate_204";
+const TEST_URL = "http://www.gstatic.com/generate_204";
 const RULE_INTERVAL = 86400;
 
-// 设为 false 可在 Clash Party 面板直接展示各地区测速分组
-const HIDE_REGION_GROUPS = true;
+// 在面板末尾显示各地区测速分组，方便直观对比节点延迟（如需隐藏可改为 true）
+const HIDE_REGION_GROUPS = false;
 
 // 自动过滤订阅中常见的提示类非节点条目（JS 与 Go RE2 双兼容）
 const EXCLUDE_NODE_PATTERN =
@@ -549,83 +549,15 @@ function main(config) {
     return config;
   }
 
-  // 基础性能与进程识别（不覆盖 Clash Party GUI 管理的 tun / 端口 / 控制器字段）
-  config["unified-delay"] = true;
-  config["tcp-concurrent"] = true;
-  config["find-process-mode"] = "strict";
-
-  // Geo 数据库（确保 GEOIP 与 rules/ip/ 中的 IP-ASN 正常工作）
-  config["geodata-mode"] = true;
-  config["geo-auto-update"] = true;
-  config["geo-update-interval"] = 24;
-  config["geox-url"] = {
-    geoip:
-      "https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geoip-lite.dat",
-    geosite:
-      "https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geosite.dat",
-    mmdb:
-      "https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/country-lite.mmdb",
-    asn:
-      "https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/GeoLite2-ASN.mmdb",
-    ...(config["geox-url"] || {}),
-  };
-
-  // 域名嗅探（Windows TUN 模式下恢复真实域名）
-  config.sniffer = {
-    enable: true,
-    "parse-pure-ip": true,
-    sniff: {
-      HTTP: {
-        ports: [80, "8080-8880"],
-        "override-destination": true,
-      },
-      TLS: {
-        ports: [443, 8443],
-      },
-      QUIC: {
-        ports: [443, 8443],
-      },
-    },
-    "skip-domain": ["Mijia Cloud", "+.push.apple.com"],
-  };
-
-  // DNS（国内双 DoH + Fake-IP，保留 Clash Party 已有 listen 配置）
-  const prevDns = config.dns || {};
-  config.dns = {
-    ...prevDns,
-    enable: true,
-    ipv6: false,
-    "enhanced-mode": "fake-ip",
-    "fake-ip-range": "198.18.0.1/16",
-    "default-nameserver": ["223.5.5.5", "119.29.29.29"],
-    "proxy-server-nameserver": [
-      "https://dns.alidns.com/dns-query",
-      "https://doh.pub/dns-query",
-    ],
-    nameserver: [
-      "https://dns.alidns.com/dns-query",
-      "https://doh.pub/dns-query",
-    ],
-    "fake-ip-filter": [
-      "*.lan",
-      "*.local",
-      "+.msftconnecttest.com",
-      "+.msftncsi.com",
-      "time.windows.com",
-      "time.apple.com",
-      "localhost.ptlogin2.qq.com",
-      "+.steamcontent.com",
-      "+.srv.nintendo.net",
-      "+.stun.playstation.net",
-      "xbox.*.microsoft.com",
-      "+.xboxlive.com",
-      "+.battle.net",
-      "+.battlenet.com",
-      "+.turn.twilio.com",
-      "+.stun.twilio.com",
-      "stun.*",
-    ],
-  };
+  // 仅负责覆写策略组、规则集与分流规则，不覆写 DNS / sniffer / TUN / 端口 / unified-delay 等底层网络参数，
+  // 完全保留 Clash Party 界面与订阅原本的网络与测速性能。
+  // 仅在未配置 ASN 数据库地址时补齐，以确保 rules/ip/ 中的 IP-ASN 规则可用。
+  if (!config["geox-url"] || !config["geox-url"].asn) {
+    config["geox-url"] = {
+      ...(config["geox-url"] || {}),
+      asn: "https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/GeoLite2-ASN.mmdb",
+    };
+  }
 
   const { groups, availableRegionSet } = buildProxyGroups(config);
   config["proxy-groups"] = groups;
