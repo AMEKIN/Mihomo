@@ -1,0 +1,157 @@
+# Converted from AMEKIN/Surge/rules/Amazon.list (behavior: domain, format: text)
+# ==============================
+# Amazon
+# ==============================
+
+# ==============================
+# Amazon Retail / Account / Payments
+# ==============================
++.a2z.com
++.amzn.asia
++.amzn.com
++.amzn.to
++.amznl.com
++.amazon.ae
++.amazon.ca
++.amazon.co.jp
++.amazon.co.uk
++.amazon.co.za
++.amazon.com
++.amazon.com.au
++.amazon.com.be
++.amazon.com.br
++.amazon.com.mx
++.amazon.com.tr
++.amazon.de
++.amazon.eg
++.amazon.es
++.amazon.fr
++.amazon.ie
++.amazon.in
++.amazon.it
++.amazon.jp
++.amazon.nl
++.amazon.pl
++.amazon.sa
++.amazon.se
++.amazon.sg
++.amazonpay.com
++.amazonpay.in
++.amazontrust.com
+
+# ==============================
+# Amazon Retail Static / Affiliate
+# ==============================
++.amazonimages.com
++.media-amazon.com
++.associates-amazon.com
++.images-amazon.com
++.ssl-images-amazon.com
+
+# ==============================
+# Amazon Business / Devices / Developer
+# ==============================
++.amazon.jobs
++.amazonappstore.com
++.amazonappservices.com
++.amazonbusiness.com
++.amazonbusiness.org
++.amazonbusinessblog.com
++.amazondevicesupport.com
++.amazonfctours.com
++.amazonlaunchpad.com
++.amazongames.com
++.amazonluna.com
++.amazonvideodirect.com
+
+# ==============================
+# Alexa / Amazon Music
+# ==============================
++.amazonalexavoxcon.com
++.amazonmusic.com
+
+# ==============================
+# Audible
+# ==============================
++.audible.com
++.audible.ca
++.audible.co.jp
++.audible.co.uk
++.audible.com.au
++.audible.com.br
++.audible.de
++.audible.es
++.audible.fr
++.audible.in
++.audible.it
+
+# ==============================
+# Kindle / Books
+# ==============================
++.kindle.co.jp
++.kindle.co.uk
++.kindle.com
++.kindle.de
++.kindle.es
++.kindle.fr
++.kindle.in
++.kindle.it
++.kindle.jp
++.kindleoasis.com
++.kindleoasis.info
++.kindleoasis.jp
++.kindleoasis.org
++.kindleoasis.us
++.kindleoasisnews.com
++.createspace.com
+
+# ==============================
+# AWS Official Website / Console
+# 不包含客户自建 S3、Lambda、CloudFront 等共享业务域名
+# ==============================
++.aws.dev
++.awsapps.com
++.awsautopilot.com
++.awsbraket.com
++.awscloud.com
++.awscommandlineinterface.com
++.awsedstart.com
++.awseducate.com
++.awseducate.net
++.awseducate.org
++.awssecworkshops.com
++.awsstatic.com
++.awsthinkbox.com
++.awstrust.com
++.cdkworkshop.com
++.containersonaws.com
++.signin.aws
++.amazonworkdocs.com
++.thinkboxsoftware.com
+
+# ==============================
+# Amazon Entertainment / Brands
+# ==============================
++.boxofficemojo.com
++.imdb.com
++.imdb.to
++.media-imdb.com
++.wholecitiesfoundation.org
++.wholefoods.com
++.wholefoodsmarket.com
++.wholefoodsmarket.co.uk
++.wholekidsfoundation.org
++.wholeplanetfoundation.org
++.wfm.com
++.zappos.com
+
+# ==============================
+# 以下共享基础设施刻意不加入
+# 它们承载大量第三方 App / 游戏 / S3 Bucket / CDN 内容
+# ==============================
+# DOMAIN-SUFFIX,amazonaws.com
+# DOMAIN-SUFFIX,amazonaws.com.cn
+# DOMAIN-SUFFIX,amazonaws-china.com
+# DOMAIN-SUFFIX,cloudfront.net
+# DOMAIN-SUFFIX,amplifyapp.com
+# DOMAIN-SUFFIX,elasticbeanstalk.com

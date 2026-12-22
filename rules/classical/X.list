@@ -1,0 +1,35 @@
+# Converted from AMEKIN/Surge/rules/X.list (behavior: classical, format: text)
+# IP / ASN 条目已移至 ip/X.list，由 Common.conf 在域名规则之后引用。
+# ==============================
+# X
+# ==============================
+DOMAIN-SUFFIX,x.com
+DOMAIN-SUFFIX,twitter.com
+DOMAIN-SUFFIX,t.co
+
+# ==============================
+# X Media
+# ==============================
+DOMAIN-SUFFIX,twimg.com
+
+# ==============================
+# X Ads / Assets
+# ==============================
+DOMAIN-SUFFIX,ads-twitter.com
+DOMAIN-SUFFIX,cms-twdigitalassets.com
+
+# ==============================
+# X Legacy Live / Status
+# ==============================
+DOMAIN-SUFFIX,periscope.tv
+DOMAIN-SUFFIX,pscp.tv
+DOMAIN-SUFFIX,twitterstat.us
+
+# 2026-10-15：公开规则审计后的精选增量
+# 来源：https://github.com/v2fly/domain-list-community/tree/c6adacf29cc4fb05e04651fcf03e00989ef9f797/data
+DOMAIN-SUFFIX,twtrdns.net
+DOMAIN-SUFFIX,twttr.com
+DOMAIN-SUFFIX,twttr.net
+DOMAIN-SUFFIX,twitter.map.fastly.net
+DOMAIN-SUFFIX,twitter.jp
+DOMAIN-SUFFIX,twvid.com

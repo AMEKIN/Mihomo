@@ -1,0 +1,8 @@
+# Converted from AMEKIN/Surge/rules/DragonVillage3.list (behavior: classical, format: text)
+# Dragon Village 3
+DOMAIN,dv3-kr.highbrow-inc.com
+DOMAIN,d2b2kjexol9gnd.cloudfront.net
+DOMAIN,aas.withhive.com
+DOMAIN-SUFFIX,airbridge.io
+DOMAIN-SUFFIX,withhive.com
+DOMAIN-SUFFIX,highbrow-inc.com

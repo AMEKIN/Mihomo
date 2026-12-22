@@ -1,0 +1,59 @@
+# Converted from AMEKIN/Surge/rules/Steam.list (behavior: classical, format: text)
+# IP / ASN 条目已移至 ip/Steam.list，由 Common.conf 在域名规则之后引用。
+# ==============================
+# Steam
+# ==============================
+DOMAIN-SUFFIX,steampowered.com
+DOMAIN-SUFFIX,steamcommunity.com
+DOMAIN-SUFFIX,steamgames.com
+DOMAIN-SUFFIX,steamstatic.com
+DOMAIN-SUFFIX,steamcontent.com
+DOMAIN-SUFFIX,steamserver.net
+DOMAIN-SUFFIX,steamusercontent.com
+DOMAIN-SUFFIX,steam-chat.com
+DOMAIN-SUFFIX,steamconnecttest.com
+DOMAIN-SUFFIX,s.team
+DOMAIN-SUFFIX,steam.tv
+
+# ==============================
+# Steam Client / Steamworks
+# ==============================
+DOMAIN-SUFFIX,steam-api.com
+DOMAIN-SUFFIX,steamdeck.com
+DOMAIN-SUFFIX,steamos.cloud
+DOMAIN-SUFFIX,dota2.com
+DOMAIN-SUFFIX,valve.net
+DOMAIN-SUFFIX,valvesoftware.com
+DOMAIN,steamcloudsweden.blob.core.windows.net
+DOMAIN,steamugcquincy.blob.core.windows.net
+
+# ==============================
+# Steam CDN
+# ==============================
+DOMAIN-SUFFIX,steamcdn-a.akamaihd.net
+DOMAIN-SUFFIX,steamcommunity-a.akamaihd.net
+DOMAIN-SUFFIX,steambroadcast.akamaized.net
+DOMAIN-SUFFIX,steammobile.akamaized.net
+DOMAIN-SUFFIX,steampipe-kr.akamaized.net
+DOMAIN-SUFFIX,steampipe-partner.akamaized.net
+DOMAIN-SUFFIX,steampipe.akamaized.net
+DOMAIN-SUFFIX,steamstore-a.akamaihd.net
+DOMAIN-SUFFIX,steamusercontent-a.akamaihd.net
+DOMAIN-SUFFIX,steamuserimages-a.akamaihd.net
+DOMAIN-SUFFIX,steamvideo-a.akamaihd.net
+
+# ==============================
+# Steam CDN Partners
+# ==============================
+DOMAIN,edge.steam-dns.top.comcast.net
+DOMAIN,edge.steam-dns-2.top.comcast.net
+DOMAIN,a4e8s8k3.map2.ssl.hwcdn.net
+DOMAIN,f3b7q2p3.ssl.hwcdn.net
+DOMAIN,steam.apac.qtlglb.com
+DOMAIN,steam.eca.qtlglb.com
+DOMAIN,steam.naeu.qtlglb.com
+DOMAIN,steam.ru.qtlglb.com
+DOMAIN,steam.cdn.on.net
+DOMAIN,steam.cdn.orcon.net.nz
+DOMAIN,steam.cdn.slingshot.co.nz
+DOMAIN,steam.cdn.webra.ru

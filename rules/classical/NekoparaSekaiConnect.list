@@ -1,0 +1,10 @@
+# Converted from AMEKIN/Surge/rules/NekoparaSekaiConnect.list (behavior: classical, format: text)
+# ===== ネコぱら セカイコネクト =====
+DOMAIN-SUFFIX,goodsmilegame.com
+DOMAIN-SUFFIX,nekoconne-game.com
+DOMAIN-SUFFIX,adfurikun.jp
+DOMAIN-SUFFIX,i18n-pglstatp.com
+DOMAIN-SUFFIX,googleapis.com
+DOMAIN-KEYWORD,nekoconne
+DOMAIN-KEYWORD,nekopara
+DOMAIN-KEYWORD,goodsmile

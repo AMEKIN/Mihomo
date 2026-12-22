@@ -1,0 +1,45 @@
+# Converted from AMEKIN/Surge/rules/Netflix.list (behavior: classical, format: text)
+# IP / ASN 条目已移至 ip/Netflix.list，由 Common.conf 在域名规则之后引用。
+# ==============================
+# Netflix
+# ==============================
+DOMAIN-SUFFIX,netflix.com
+DOMAIN-SUFFIX,netflix.net
+DOMAIN-SUFFIX,netflix.ca
+DOMAIN-SUFFIX,netflix.com.au
+DOMAIN-SUFFIX,netflix.shop
+
+# ==============================
+# Netflix Streaming
+# ==============================
+DOMAIN-SUFFIX,nflxext.com
+DOMAIN-SUFFIX,nflximg.com
+DOMAIN-SUFFIX,nflximg.net
+DOMAIN-SUFFIX,nflxsearch.net
+DOMAIN-SUFFIX,nflxso.net
+DOMAIN-SUFFIX,nflxvideo.net
+
+# ==============================
+# Netflix App / Device
+# ==============================
+DOMAIN-SUFFIX,netflix.com.edgesuite.net
+DOMAIN,e13252.dscg.akamaiedge.net
+DOMAIN,h-netflix.online-metrix.net
+DOMAIN-KEYWORD,apiproxy-device-prod-nlb-
+DOMAIN-KEYWORD,apiproxy-website-nlb-prod-
+DOMAIN-KEYWORD,dualstack.apiproxy-
+DOMAIN-KEYWORD,dualstack.ichnaea-web-
+
+# ==============================
+# Netflix Network Test
+# ==============================
+DOMAIN-SUFFIX,fast.com
+DOMAIN-SUFFIX,flxvpn.net
+DOMAIN-KEYWORD,netflixdnstest
+
+# ==============================
+# Netflix Services
+# ==============================
+DOMAIN-SUFFIX,netflixinvestor.com
+DOMAIN-SUFFIX,netflixstudios.com
+DOMAIN-SUFFIX,netflixtechblog.com

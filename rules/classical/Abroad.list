@@ -1,0 +1,18 @@
+# Converted from AMEKIN/Surge/rules/Abroad.list (behavior: classical, format: text)
+# ==============================
+# 通用代理规则
+# ==============================
+DOMAIN,ocsp.godaddy.com
+DOMAIN,formulae.brew.sh
+DOMAIN-SUFFIX,hcaptcha.com
+DOMAIN-SUFFIX,goodreads.com
+
+# ==============================
+# Nodeseek论坛
+# ==============================
+DOMAIN-SUFFIX,nodeseek.com
+
+# ==============================
+# Surge官网
+# ==============================
+DOMAIN-SUFFIX,nssurge.com

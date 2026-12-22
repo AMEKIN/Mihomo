@@ -1,0 +1,49 @@
+name: Sync Surge Rules to Mihomo
+
+on:
+  schedule:
+    # 每日 04:00 (UTC+8) 自动检查并同步上游 AMEKIN/Surge 规则
+    - cron: "0 20 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout AMEKIN/Mihomo
+        uses: actions/checkout@v4
+
+      - name: Checkout AMEKIN/Surge (rules source)
+        uses: actions/checkout@v4
+        with:
+          repository: AMEKIN/Surge
+          path: _upstream_surge
+          sparse-checkout: |
+            rules
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Convert Surge rules to Mihomo format
+        run: |
+          python3 tools/sync_surge_rules.py \
+            --source _upstream_surge/rules \
+            --output rules
+          rm -rf _upstream_surge
+
+      - name: Commit and push if rules changed
+        run: |
+          if git status --porcelain rules/ | grep -q .; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add rules/
+            git commit -m "chore(rules): sync rules from AMEKIN/Surge"
+            git push
+          else
+            echo "No rule changes detected."
+          fi

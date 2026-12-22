@@ -1,0 +1,32 @@
+# Converted from AMEKIN/Surge/rules/Telegram.list (behavior: classical, format: text)
+# IP / ASN 条目已移至 ip/Telegram.list，由 Common.conf 在域名规则之后引用。
+# ==============================
+# Telegram
+# ==============================
+DOMAIN-SUFFIX,telegram.org
+DOMAIN-SUFFIX,t.me
+DOMAIN-SUFFIX,telegram.me
+DOMAIN-SUFFIX,telegram.dog
+DOMAIN-SUFFIX,telegram.space
+DOMAIN-SUFFIX,tdesktop.com
+DOMAIN-SUFFIX,tg.dev
+DOMAIN-SUFFIX,tx.me
+
+# ==============================
+# Telegram Content / Services
+# ==============================
+DOMAIN-SUFFIX,cdn-telegram.org
+DOMAIN-SUFFIX,telegram-cdn.org
+DOMAIN-SUFFIX,comments.app
+DOMAIN-SUFFIX,contest.com
+DOMAIN-SUFFIX,fragment.com
+DOMAIN-SUFFIX,graph.org
+DOMAIN-SUFFIX,quiz.directory
+DOMAIN-SUFFIX,stel.com
+DOMAIN-SUFFIX,telegra.ph
+DOMAIN-SUFFIX,legra.ph
+DOMAIN-SUFFIX,telesco.pe
+DOMAIN-SUFFIX,telega.one
+DOMAIN-SUFFIX,ton.org
+DOMAIN-SUFFIX,toncenter.com
+DOMAIN-SUFFIX,usercontent.dev

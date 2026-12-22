@@ -1,0 +1,22 @@
+# Converted from AMEKIN/Surge/rules/Reddit.list (behavior: classical, format: text)
+# ==============================
+# Reddit
+# ==============================
+DOMAIN-SUFFIX,reddit.com
+DOMAIN-SUFFIX,redd.it
+DOMAIN-SUFFIX,redditstatic.com
+DOMAIN-SUFFIX,redditmedia.com
+DOMAIN-SUFFIX,reddituploads.com
+DOMAIN-SUFFIX,redditmail.com
+
+# ==============================
+# Reddit Services
+# ==============================
+DOMAIN-SUFFIX,reddithelp.com
+DOMAIN,reddit.zendesk.com
+DOMAIN-SUFFIX,redditinc.com
+DOMAIN-SUFFIX,redditforcommunity.com
+DOMAIN-SUFFIX,redditblog.com
+DOMAIN-SUFFIX,reddit.map.fastly.net
+DOMAIN-SUFFIX,reddit.app.link
+DOMAIN-SUFFIX,redditstatus.com

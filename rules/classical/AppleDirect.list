@@ -1,0 +1,3 @@
+# Converted from AMEKIN/Surge/rules/AppleDirect.list (behavior: classical, format: text)
+# Apple基础服务直连
+DOMAIN-SUFFIX,time.apple.com

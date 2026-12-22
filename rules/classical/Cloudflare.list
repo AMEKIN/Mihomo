@@ -1,0 +1,47 @@
+# Converted from AMEKIN/Surge/rules/Cloudflare.list (behavior: classical, format: text)
+# IP / ASN 条目已移至 ip/Cloudflare.list，由 Common.conf 在域名规则之后引用。
+# ==============================
+# Cloudflare
+# ==============================
+DOMAIN-SUFFIX,cloudflare.com
+DOMAIN-SUFFIX,cloudflare.net
+DOMAIN-SUFFIX,cloudflare.tv
+DOMAIN-SUFFIX,cloudflarestatus.com
+
+# Cloudflare DNS
+DOMAIN-SUFFIX,cloudflare-dns.com
+DOMAIN-SUFFIX,one.one.one
+
+# Cloudflare WARP
+DOMAIN-SUFFIX,cloudflareclient.com
+DOMAIN-SUFFIX,warp.plus
+
+# Cloudflare Zero Trust
+DOMAIN-SUFFIX,cloudflareaccess.com
+DOMAIN-SUFFIX,trycloudflare.com
+DOMAIN-SUFFIX,argotunnel.com
+DOMAIN-SUFFIX,cfargotunnel.com
+DOMAIN-SUFFIX,cftunnel.com
+DOMAIN-SUFFIX,cloudflarewarp.com
+
+# Cloudflare Developer
+DOMAIN-SUFFIX,cloudflare.dev
+DOMAIN-SUFFIX,cloudflare.app
+DOMAIN-SUFFIX,cloudflareapps.com
+DOMAIN-SUFFIX,cloudflareworkers.com
+DOMAIN-SUFFIX,pages.dev
+DOMAIN-SUFFIX,workers.dev
+DOMAIN-SUFFIX,r2.dev
+DOMAIN-SUFFIX,imagedelivery.net
+DOMAIN-SUFFIX,videodelivery.net
+DOMAIN-SUFFIX,cloudflarestream.com
+DOMAIN-SUFFIX,cloudflarestorage.com
+DOMAIN-SUFFIX,cloudflarestoragegw.com
+
+# Cloudflare Protocol / Security
+DOMAIN-SUFFIX,cloudflare-ech.com
+DOMAIN-SUFFIX,cloudflare-quic.com
+DOMAIN-SUFFIX,cloudflarechallenge.com
+
+# Cloudflare Analytics
+DOMAIN-SUFFIX,cloudflareinsights.com

@@ -1,0 +1,77 @@
+# Converted from AMEKIN/Surge/rules/Meta.list (behavior: classical, format: text)
+# IP / ASN 条目已移至 ip/Meta.list，由 Common.conf 在域名规则之后引用。
+# ==============================
+# Meta / Facebook
+# ==============================
+DOMAIN-SUFFIX,aboutfacebook.com
+DOMAIN-SUFFIX,fb.com
+DOMAIN-SUFFIX,fb.me
+DOMAIN-SUFFIX,fb.gg
+DOMAIN-SUFFIX,fb.watch
+DOMAIN-SUFFIX,facebook.com
+DOMAIN-SUFFIX,facebook.net
+DOMAIN-SUFFIX,facebookmail.com
+DOMAIN-SUFFIX,fbcdn.net
+DOMAIN-SUFFIX,fbcdn-a.akamaihd.net
+DOMAIN-SUFFIX,fbsbx.com
+
+# ==============================
+# Meta Ads / Measurement
+# ==============================
+DOMAIN-SUFFIX,atdmt.com
+DOMAIN-SUFFIX,atdmt2.com
+DOMAIN-SUFFIX,atlasdmt.com
+
+# ==============================
+# Instagram
+# ==============================
+DOMAIN-SUFFIX,cdninstagram.com
+DOMAIN-SUFFIX,ig.me
+DOMAIN-SUFFIX,instagr.am
+DOMAIN-SUFFIX,instagram.com
+DOMAIN-SUFFIX,oninstagram.com
+
+# ==============================
+# Messenger
+# ==============================
+DOMAIN-SUFFIX,m.me
+DOMAIN-SUFFIX,messenger.com
+
+# ==============================
+# WhatsApp
+# ==============================
+DOMAIN-SUFFIX,meta.vc
+DOMAIN-SUFFIX,wa.me
+DOMAIN-SUFFIX,whatsapp.biz
+DOMAIN-SUFFIX,whatsapp.com
+DOMAIN-SUFFIX,whatsapp.net
+DOMAIN-SUFFIX,whatsappbusiness.com
+
+# ==============================
+# Threads
+# ==============================
+DOMAIN-SUFFIX,threads.com
+DOMAIN-SUFFIX,threads.net
+
+# ==============================
+# Meta Services
+# ==============================
+DOMAIN-SUFFIX,meta.com
+DOMAIN-SUFFIX,mapillary.com
+
+# ==============================
+# Meta Quest / Reality Labs
+# ==============================
+DOMAIN-SUFFIX,getsupernatural.com
+DOMAIN-SUFFIX,ocul.us
+DOMAIN-SUFFIX,oculus.com
+DOMAIN-SUFFIX,oculuscdn.com
+DOMAIN-SUFFIX,oculusvr.com
+
+# ==============================
+# Meta Connectivity
+# ==============================
+DOMAIN-SUFFIX,expresswifi.com
+DOMAIN-SUFFIX,freebasics.com
+DOMAIN-SUFFIX,freebasics.net
+DOMAIN-SUFFIX,internet.org

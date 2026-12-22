@@ -1,0 +1,23 @@
+# Converted from AMEKIN/Surge/rules/Niconico.list (behavior: classical, format: text)
+# ==============================
+# Niconico
+# ==============================
+DOMAIN-SUFFIX,nicovideo.jp
+DOMAIN-SUFFIX,niconico.com
+DOMAIN-SUFFIX,nico.ms
+DOMAIN-SUFFIX,nico
+
+# ==============================
+# Niconico Streaming / CDN
+# ==============================
+DOMAIN-SUFFIX,nimg.jp
+DOMAIN-SUFFIX,simg.jp
+DOMAIN-SUFFIX,smilevideo.jp
+
+# ==============================
+# Niconico Creator / Community
+# ==============================
+DOMAIN-SUFFIX,nicodic.jp
+DOMAIN-SUFFIX,nicoseiga.jp
+DOMAIN-SUFFIX,nicomanga.jp
+DOMAIN-SUFFIX,nicochannel.jp

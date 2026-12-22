@@ -1,0 +1,9 @@
+# Converted from AMEKIN/Surge/rules/ForumGame.list (behavior: classical, format: text)
+# ==============================
+# 巴哈姆特论坛 / 官方 App 社区与动画疯服务
+# ==============================
+DOMAIN-SUFFIX,gamer.com.tw
+DOMAIN-SUFFIX,bahamut.com.tw
+DOMAIN-SUFFIX,bahamut.akamaized.net
+DOMAIN,gamer-cds.cdn.hinet.net
+DOMAIN,gamer2-cds.cdn.hinet.net

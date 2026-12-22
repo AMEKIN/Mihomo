@@ -1,0 +1,4 @@
+# Converted from AMEKIN/Surge/rules/ip/Netflix.list (behavior: classical, format: text)
+# IP / ASN 兜底：在服务域名规则之后引用。
+IP-ASN,2906,no-resolve
+IP-ASN,40027,no-resolve

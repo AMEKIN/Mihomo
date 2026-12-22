@@ -1,0 +1,3 @@
+# Converted from AMEKIN/Surge/rules/ip/X.list (behavior: classical, format: text)
+# IP / ASN 兜底：在服务域名规则之后引用。
+IP-ASN,13414,no-resolve

@@ -1,0 +1,4 @@
+# Converted from AMEKIN/Surge/rules/ip/Meta.list (behavior: classical, format: text)
+# IP / ASN 兜底：在服务域名规则之后引用。
+IP-ASN,32934,no-resolve
+IP-ASN,63293,no-resolve

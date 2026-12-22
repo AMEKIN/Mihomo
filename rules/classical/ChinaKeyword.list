@@ -1,0 +1,6 @@
+# Converted from AMEKIN/Surge/rules/ChinaKeyword.list (behavior: classical, format: text)
+DOMAIN-KEYWORD,alicdn
+DOMAIN-KEYWORD,alipay
+DOMAIN-KEYWORD,aliyun
+DOMAIN-KEYWORD,baidu
+DOMAIN-KEYWORD,taobao

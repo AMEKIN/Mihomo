@@ -1,0 +1,7 @@
+# Converted from AMEKIN/Surge/rules/Dottoabisu.list (behavior: classical, format: text)
+# ドットアビス
+DOMAIN-SUFFIX,dmmgames.com
+DOMAIN,userreporting.cloud.unity3d.com
+DOMAIN,perf-events.cloud.unity3d.com
+DOMAIN,player-auth.services.api.unity.com
+DOMAIN,analytics.adjust.io

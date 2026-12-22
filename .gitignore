@@ -1,0 +1,15 @@
+# macOS / Windows
+.DS_Store
+.AppleDouble
+._*
+Thumbs.db
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*~
