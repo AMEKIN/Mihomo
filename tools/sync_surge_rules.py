@@ -5,18 +5,21 @@ Layout generated under --output (default: <repo>/rules):
   - domain/*.list    -> behavior: domain, format: text    (Surge .foo.com -> Mihomo +.foo.com)
   - classical/*.list -> behavior: classical, format: text (filters unsupported Surge-only rules)
   - ip/*.list        -> behavior: classical, format: text (IP-CIDR / IP-CIDR6 / IP-ASN, no-resolve)
+
+Preserves the upstream Scheme A header/section structure while rewriting metadata
+lines (# 来源 / # 类型 / # 关联) for Mihomo's directory layout.
 """
 
 from __future__ import annotations
 
 import argparse
-import shutil
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
 
 SURGE_REPO_URL = "https://github.com/AMEKIN/Surge.git"
+SCHEME_A_BANNER = "# =============================="
 
 MIHOMO_CLASSICAL_TYPES = {
     "DOMAIN",
@@ -50,40 +53,94 @@ def is_surge_domain_set(lines: list[str]) -> bool:
     ]
     if not non_empty:
         return False
-    # If none of the active lines contain a comma, it is a DOMAIN-SET file.
     return all("," not in l for l in non_empty)
+
+
+def has_scheme_a_header(lines: list[str]) -> bool:
+    return (
+        len(lines) >= 3
+        and lines[0].strip() == SCHEME_A_BANNER
+        and lines[1].strip().startswith("# ")
+        and lines[2].strip() == SCHEME_A_BANNER
+    )
+
+
+def transform_header(
+    lines: list[str], rel_src: str, bucket: str
+) -> tuple[list[str], list[str]]:
+    """Rewrite upstream Scheme A metadata block for Mihomo, returning (header_out, body_lines)."""
+    type_label = {
+        "domain": "Mihomo domain (text)",
+        "classical": "Mihomo classical (text)",
+        "ip": "Mihomo classical (IP/ASN)",
+    }[bucket]
+
+    if not has_scheme_a_header(lines):
+        behavior = "domain" if bucket == "domain" else "classical"
+        return [
+            f"# Converted from AMEKIN/Surge/rules/{rel_src} (behavior: {behavior}, format: text)"
+        ], lines
+
+    # Collect header block up to first blank line or first section/rule line
+    header_end = 3
+    while header_end < len(lines):
+        s = lines[header_end].strip()
+        if not s or s.startswith("# --- ") or not s.startswith("#"):
+            break
+        header_end += 1
+
+    out = [
+        lines[0].rstrip(),
+        lines[1].rstrip(),
+        lines[2].rstrip(),
+        f"# 来源: AMEKIN/Surge/rules/{rel_src}",
+    ]
+    saw_type = False
+    for raw in lines[3:header_end]:
+        s = raw.rstrip()
+        if s.startswith("# 类型:"):
+            out.append(f"# 类型: {type_label}")
+            saw_type = True
+        elif s.startswith("# 关联:"):
+            target = s.split(":", 1)[1].strip()
+            if bucket == "ip":
+                out.append(f"# 关联: ../classical/{target}")
+            elif target.startswith("ip/"):
+                out.append(f"# 关联: ../{target}")
+            else:
+                out.append(s)
+        else:
+            out.append(s)
+    if not saw_type:
+        out.insert(4, f"# 类型: {type_label}")
+
+    return out, lines[header_end:]
 
 
 def convert_domain_set(lines: list[str], rel_src: str) -> tuple[list[str], int]:
     """Convert Surge DOMAIN-SET lines (.foo.com / foo.com) to Mihomo domain text format."""
-    out = [
-        f"# Converted from AMEKIN/Surge/rules/{rel_src} (behavior: domain, format: text)",
-    ]
+    out, body = transform_header(lines, rel_src, bucket="domain")
     seen: set[str] = set()
     count = 0
 
-    for raw in lines:
+    for raw in body:
         s = raw.strip()
         if not s:
             if out and out[-1] != "":
                 out.append("")
             continue
         if s.startswith("#"):
-            out.append(s)
+            out.append(raw.rstrip())
             continue
         if s.startswith(("//", ";")):
             continue
 
-        # Strip inline comment if present
         s = s.split(" //", 1)[0].strip()
         if not s:
             continue
 
         # Surge DOMAIN-SET: ".example.com" matches apex + subdomains -> Mihomo "+.example.com"
-        if s.startswith("."):
-            entry = "+" + s
-        else:
-            entry = s
+        entry = ("+" + s) if s.startswith(".") else s
 
         key = entry.lower()
         if key in seen:
@@ -101,26 +158,24 @@ def convert_classical(
     lines: list[str], rel_src: str, is_ip_file: bool = False
 ) -> tuple[list[str], int, list[str]]:
     """Convert Surge RULE-SET lines to Mihomo classical text format."""
-    out = [
-        f"# Converted from AMEKIN/Surge/rules/{rel_src} (behavior: classical, format: text)",
-    ]
+    bucket = "ip" if is_ip_file else "classical"
+    out, body = transform_header(lines, rel_src, bucket=bucket)
     seen: set[str] = set()
     skipped: list[str] = []
     count = 0
 
-    for raw in lines:
+    for raw in body:
         s = raw.strip()
         if not s:
             if out and out[-1] != "":
                 out.append("")
             continue
         if s.startswith("#"):
-            out.append(s)
+            out.append(raw.rstrip())
             continue
         if s.startswith(("//", ";")):
             continue
 
-        # Strip inline Surge comments
         s = s.split(" //", 1)[0].strip()
         if "," not in s:
             skipped.append(s)
@@ -139,7 +194,6 @@ def convert_classical(
             continue
 
         parts[0] = rule_type
-        # Ensure IP/ASN rules in rules/ip/ always preserve no-resolve
         if is_ip_file and "no-resolve" not in [p.lower() for p in parts[2:]]:
             parts.append("no-resolve")
 
@@ -206,7 +260,6 @@ def sync_rules(source_dir: Path, output_dir: Path) -> None:
         dst_path.write_text("\n".join(out_lines) + "\n", encoding="utf-8")
         written.add(dst_path.resolve())
 
-    # Remove stale .list files no longer present in upstream Surge rules
     removed = 0
     for d in buckets.values():
         for existing in sorted(d.glob("*.list")):
