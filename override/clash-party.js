@@ -135,6 +135,7 @@ function buildRuleProviders() {
     "IP-X": makeProvider("ip", "X.list", "classical"),
     "IP-Meta": makeProvider("ip", "Meta.list", "classical"),
     "IP-Steam": makeProvider("ip", "Steam.list", "classical"),
+    "IP-Hoyoverse": makeProvider("ip", "Hoyoverse.list", "classical"),
     "IP-Cloudflare": makeProvider("ip", "Cloudflare.list", "classical"),
   };
 }
@@ -214,6 +215,7 @@ function buildRules(availableGroups) {
     "RULE-SET,IP-X,Abroad",
     "RULE-SET,IP-Meta,Meta",
     "RULE-SET,IP-Steam,Steam",
+    "RULE-SET,IP-Hoyoverse,Game",
     "RULE-SET,IP-Cloudflare,Abroad",
 
     // 最终兜底

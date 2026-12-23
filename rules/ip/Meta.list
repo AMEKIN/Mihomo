@@ -1,4 +1,13 @@
-# Converted from AMEKIN/Surge/rules/ip/Meta.list (behavior: classical, format: text)
-# IP / ASN 兜底：在服务域名规则之后引用。
+# ==============================
+# Meta ASN 兜底
+# ==============================
+# 来源: AMEKIN/Surge/rules/ip/Meta.list
+# 类型: Mihomo classical (IP/ASN)
+# 策略: Meta
+# 关联: ../classical/Meta.list
+# 说明: 在服务域名规则之后引用，仅匹配裸 IP 连接，不触发 DNS 解析
+# 更新: 2026-12-23
+
+# --- 官方 ASN ---
 IP-ASN,32934,no-resolve
 IP-ASN,63293,no-resolve

@@ -42,7 +42,7 @@
 1. 广告拦截（`REJECT`）与局域网/Windows 联网检测直连
 2. AI / Apple / 流媒体 / 社交 / Windows 游戏 / GitHub / 大型平台 / 通用海外域名分流
 3. 中国大陆直连域名（上游 `Loyalsoldier/clash-rules` 每日更新）
-4. 服务裸 IP / ASN 兜底（`rules/ip/`，共 9 份，均带 `no-resolve`）
+4. 服务裸 IP / ASN 兜底（`rules/ip/`，共 10 份，含 `Hoyoverse` 亚服对局网关，均带 `no-resolve`）
 5. `GEOIP,PRIVATE,DIRECT` → `GEOIP,CN,DIRECT` → `MATCH,Proxy`
 
 ### 3. 轻量覆写原则
