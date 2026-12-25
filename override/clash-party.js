@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.1
+// Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
+
 /**
  * Clash Party (Mihomo) 通用 JavaScript 覆写脚本（Windows 日常 + 游戏分流模板）
  * 仓库主页：https://github.com/AMEKIN/Mihomo

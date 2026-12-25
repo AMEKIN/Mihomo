@@ -1,5 +1,7 @@
 # Mihomo Ruleset & Clash Party Override
 
+[![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](./LICENSE)
+
 面向 **Mihomo 内核**（Clash Party / Windows / macOS / Linux）的轻量化 JavaScript 覆写模板与原生文本规则集。
 
 全部规则以 **[AMEKIN/Surge](https://github.com/AMEKIN/Surge)** 为单一上游维护源，通过脚本与 GitHub Actions 每日自动转换同步为 Mihomo 原生格式；既可直接绑定 Clash Party 覆写脚本开箱使用，也可在自有配置中按需引用单份规则集。
@@ -82,3 +84,13 @@ AMEKIN/Surge (rules/) ──▶ tools/sync_surge_rules.py ──▶ rules/{domai
 | [`rules/`](./rules/README.md) | 自动转换生成的 Mihomo 原生规则集（`domain/`、`classical/`、`ip/`） |
 | [`tools/sync_surge_rules.py`](./tools/sync_surge_rules.py) | Surge → Mihomo 规则格式转换脚本（纯 Python 标准库） |
 | [`.github/workflows/sync-surge-rules.yml`](./.github/workflows/sync-surge-rules.yml) | 每日自动同步与手动触发 GitHub Actions 工作流 |
+| [`LICENSE`](./LICENSE) | 许可协议全文（`MITNC-1.1`，`LicenseRef-MITNC-1.1`） |
+
+---
+
+## 许可协议与版权声明
+
+本仓库的原创内容（包括 `override/clash-party.js` 覆写脚本、`tools/sync_surge_rules.py` 转换脚本、工作流配置、文档，以及由上游 [AMEKIN/Surge](https://github.com/AMEKIN/Surge) 同步转换的原创规则汇编）采用 **[MIT + No Capture License (`MITNC-1.1`)](./LICENSE)**（`SPDX-License-Identifier: LicenseRef-MITNC-1.1`，源码可用协议，非 OSI 开源）。
+
+- **`NC` 表示 No Capture（反俘获），并非 NonCommercial**：对未被排除的所有个人、研究者与企业，商业使用、修改、分发与再许可均 100% 免费允许；同时依据欧盟指令 2019/790 第 4(3) 条及全球等效法律明确保留文本与数据挖掘（TDM）权利。
+- **外部引用与上游来源归属**：覆写脚本运行时外部引用的 [`Loyalsoldier/clash-rules`](https://github.com/Loyalsoldier/clash-rules)、[`MetaCubeX/meta-rules-dat`](https://github.com/MetaCubeX/meta-rules-dat) 及 [`AMEKIN/Surge/icons`](https://github.com/AMEKIN/Surge/tree/main/icons) 中的第三方 App 图标，以及规则中参考的 [`v2fly/domain-list-community`](https://github.com/v2fly/domain-list-community)（MIT License）等上游数据，均维持其各自原始版权与许可协议不变，不适用本仓库的 `MITNC-1.1` 覆盖。
